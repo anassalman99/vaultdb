@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VaultDB — My Profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <svg width="22" height="22" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="18" y="26" width="20" height="16" rx="2" fill="#B08D57"/>
+        <path d="M22 26v-5a6 6 0 0112 0v5" stroke="#B08D57" stroke-width="2.4" fill="none"/>
+      </svg>
+      VaultDB
+    </div>
+    <div class="who">
+      Signed in as
+      <strong>{{ user.username }} · student</strong>
+    </div>
+    <div class="spacer"></div>
+    <form method="POST" action="{{ url_for('logout') }}">
+      <button type="submit" class="btn-ghost">Sign out</button>
+    </form>
+  </aside>
+
+  <main class="main" id="mainContent">
+    <h1>My profile</h1>
+    <p class="subtitle">Your national ID and financial aid amount stay encrypted until you choose to reveal them.</p>
+    <div id="profileWrap">Loading…</div>
+  </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/profile.js') }}"></script>
+</body>
+</html>

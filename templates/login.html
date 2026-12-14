@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VaultDB — Sign in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="login-shell">
+    <div class="login-card">
+      <svg class="seal" width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="28" cy="28" r="26" stroke="#B08D57" stroke-width="1.2" opacity="0.55"/>
+        <circle cx="28" cy="28" r="21" stroke="#B08D57" stroke-width="1.2" opacity="0.35"/>
+        <rect x="18" y="26" width="20" height="16" rx="2" fill="#B08D57"/>
+        <path d="M22 26v-5a6 6 0 0112 0v5" stroke="#B08D57" stroke-width="2.4" fill="none"/>
+        <circle cx="28" cy="33" r="2.4" fill="#0B1120"/>
+        <rect x="27" y="34" width="2" height="4" fill="#0B1120"/>
+      </svg>
+      <h1>VaultDB</h1>
+      <p class="tagline">Registrar Records System</p>
+
+      {% if error %}
+        <div class="login-error">{{ error }}</div>
+      {% endif %}
+
+      <form method="POST" action="{{ url_for('login') }}">
+        <div class="field">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" autocomplete="username" required autofocus>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="btn-primary">Sign in</button>
+      </form>
+
+      <div class="login-hint">
+        staff / staffpass123<br>
+        jdoe &nbsp;/ studentpass123
+      </div>
+    </div>
+  </div>
+</body>
+</html>
